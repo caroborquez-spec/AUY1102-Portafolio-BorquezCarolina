@@ -1,0 +1,62 @@
+aws_db_instance.app["app1"]: Creating...
+aws_instance.servidor["app2-1"]: Creating...
+aws_instance.servidor["app2-2"]: Creating...
+aws_db_instance.app["app1"]: Still creating... [00m10s elapsed]
+aws_db_instance.app["app1"]: Still creating... [00m20s elapsed]
+aws_db_instance.app["app1"]: Still creating... [00m30s elapsed]
+aws_db_instance.app["app1"]: Still creating... [00m40s elapsed]
+aws_db_instance.app["app1"]: Still creating... [00m50s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m00s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m10s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m20s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m30s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m40s elapsed]
+aws_db_instance.app["app1"]: Still creating... [01m50s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m00s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m10s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m20s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m30s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m40s elapsed]
+aws_db_instance.app["app1"]: Still creating... [02m50s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m00s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m10s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m20s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m30s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m40s elapsed]
+aws_db_instance.app["app1"]: Still creating... [03m50s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m00s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m10s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m20s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m30s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m40s elapsed]
+aws_db_instance.app["app1"]: Still creating... [04m50s elapsed]
+aws_db_instance.app["app1"]: Still creating... [05m00s elapsed]
+aws_db_instance.app["app1"]: Creation complete after 5m7s [id=db-OAZ3WTCWKYD5YQFMURNN7TLG6I]
+
+Warning: Applied changes may be incomplete
+
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+
+Error: creating EC2 Instance: operation error EC2: RunInstances, https response error StatusCode: 403, RequestID: 675d0874-f626-4c2d-87a5-19845d2c4493, api error UnauthorizedOperation: You are not authorized to perform this operation. User: arn:aws:sts::812820832798:assumed-role/voclabs/user4167539=CAROLINA_GERALDINE_BORQUEZ_JIMENEZ is not authorized to perform: ec2:RunInstances on resource: arn:aws:ec2:us-west-2:812820832798:volume/* with an explicit deny in an identity-based policy: arn:aws:iam::812820832798:policy/Pvoclabs2. Encoded authorization failure message: NgFs4yD70l7PUvIW0B_ADgGv7Y_ycqHEIsR98oE1Y2Ve_XZgenVl_dok3KcL5h9yNIuB3gFGvQ-c6KYU6j7OZN4lnFVJPJn6mk-0oHqTliBjJFmwhP7awKJSDVGkHFvg59LlfUdeShIewFnS7N9_00L28lZLUnUdrD4LS163ek5E1Dh-NV4WjlZngr0T60JcKMitaUUSNubwkK0IPvaBg2A1fwa6vGiM4wPx6fyA7hjEVsbdATUoZdo945VmI01v55bkAzaIP_w7k2Xcyd-i76X0_TYBJCfiDJ5mNYrKx7pWZ_F8gBibtDuiB8ussh81S_cRa641HILhddq-2_Zj315Q8MyF4YAwGyBzF69irM7cFuvIFPKO5VbYj4hfdhfMZbDHw_X572NFrQCvDbXGFVion07lao7L7ED3FbaNr0soD3UNdi4NodF2tucT70Z-bX4olyaTU5yBSaZ3d9_Wd1OFnCnX9ZqARINpQrr8TCJDwPmcsusUajb6fV2hkSlQYvNFqWIu87wpwRneTXrtZek__Zcg0NtzQMOCbuZpWDizqaEXBsHig9FBI1OCJpeUBEKduPQpnl3CRgfUUwsxk792Nje7eDvEZ2NFrmsve4Of9NcIiVfmCd9yDdP6BEJIYWOjbjBd4aED0uIrYG41OlUusKJiowxkLHEZ8pm8pesBimWx2v814ALJcGkCoFkzZFvOtbue4kaZpkDNAx2rhef1Iz9H0tig47B1W2wd7oMFP3D_9wbLLC_QcU_hgIVk4awyPFNLULqfjKvM6jrWca-nTuBTFuS_cptXYQFTVq4SW6OUalxzC7agvqz4UbfQTKImk7UBmklsXehzMvele8YG7dSiHIPs_xTynAUXq5OMFI_jKD_zjmTSRV-7DIn0DaNpmB5xQziWklT58RWBzvE
+
+  with aws_instance.servidor["app2-2"],
+  on main.tf line 39, in resource "aws_instance" "servidor":
+  39: resource "aws_instance" "servidor" {
+
+
+Error: creating EC2 Instance: operation error EC2: RunInstances, https response error StatusCode: 403, RequestID: da0af264-1240-4790-84b4-abce4561de77, api error UnauthorizedOperation: You are not authorized to perform this operation. User: arn:aws:sts::812820832798:assumed-role/voclabs/user4167539=CAROLINA_GERALDINE_BORQUEZ_JIMENEZ is not authorized to perform: ec2:RunInstances on resource: arn:aws:ec2:us-west-2:812820832798:volume/* with an explicit deny in an identity-based policy: arn:aws:iam::812820832798:policy/Pvoclabs2. Encoded authorization failure message: bbKCYUanht-93ZIOGOxkllLWoU1wLl7T-DCgCyvcLkNpgeFl-Gsk0ilfBQ1wP8Srg792CVbZLAdCdxo6LhZx_wD6gTyKJiWoU0hsZbc4FTwteeu9xm9pMq7fWqyb_QkiLGE2_1at5yGbZaNTgBQgX9YNYIl7dMm_f1Y1DStMxJy6-UtNzm--X9nGa1ZteJjb3Y085Ted74TWP5Az4rdmreRUy2FU61MmTC0vVp9w8oC5vlDUuC74GkLwx202DKBGQK2-MPBucIrwGrUctD7ApD-gH3kyvlJhaanhS457xhSs8tRKyGfl6QeEcUANAPDLti3RoKU5ImIjrDqeJq_r37qxoIOTYLJmJFY_cnnbi9Q2JQbI-PSwkKYu1L5rsI-VGCPvXJz5PD7HT4x75CtWD_lR7r6ut2SfsON5V7Y7wfW4p6mXdFX2M1DgWkGh3s11W0NOCQQ5YnvMKH7zeuX-d1CmTTopbAX6lLJnBNTwVVCCHKMcJKznOfUEPk7MNOQqX7nZ7wKRE9eiqWit2iBN0bPxv-leFSUy-MT6JMMV6zuzAVT3MAekA6g8v0AXogniQc73cmWy61zYqzfBozrSq5JJJY8Uwzun8aVMAe-wgoI-IELNa_qTq-c858COzLoABKM3Kk391hLEtUX0aAa9MsV9NwwQhadSsrooBr8oA-rZRzhAjFAGINSTAkweD00esfPJTzYrEntwx-dwHSVr4T3W3VSgyN8vixfPt1XPXtEyc_PbX2pG-yxZLuwkV5X4aYjpx7zvKq8mTDp-KDEjWwoFjTeaJ5nW57RVOxw6D5oHfg65k4LrE1t1ab1AJSvEn3H3TSUICQgoPyi1-AXkqnyJxbWbnrOdpR_vBxLxhqgsPOZlP1FyJ4ErqbURj9bgM9rNGIoa0Eo7z36KFvFIrPs
+
+  with aws_instance.servidor["app2-1"],
+  on main.tf line 39, in resource "aws_instance" "servidor":
+  39: resource "aws_instance" "servidor" {
+
+EXIT_CODE: 1

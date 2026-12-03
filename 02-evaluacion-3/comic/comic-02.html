@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómic 02 — Infraestructura como código OmniRetail</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { display: none; }
+  body { background: #f7f3ea; font-family: "Segoe UI", system-ui, sans-serif; color: #14120f; }
+
+  .page { width: 794px; height: 1123px; background: #f7f3ea; padding: 26px 28px 18px;
+          display: flex; flex-direction: column; gap: 11px; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+          border-bottom: 3px solid #14120f; padding-bottom: 9px; flex-shrink: 0; }
+  .kicker { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #d1521f; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: .96; letter-spacing: -.7px; margin-top: 5px; }
+  h1 em { font-style: italic; color: #2b4a7d; }
+  .badge { text-align: right; font-size: 6.6pt; line-height: 1.5; color: #5a5348; flex-shrink: 0; }
+  .badge b { display: block; font-size: 13pt; color: #14120f; letter-spacing: -.4px; font-family: Georgia, serif; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-content: start; }
+  .page:nth-of-type(2) .grid { align-content: space-between; }
+  .panel { border: 2.5px solid #14120f; background: #fffdf8; padding: 13px 14px 10px;
+           position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  .panel.wide { grid-column: 1 / -1; }
+  .num { position: absolute; top: -2.5px; left: -2.5px; background: #14120f; color: #f7f3ea;
+         font-size: 6.4pt; font-weight: 700; padding: 3px 7px; letter-spacing: .12em; }
+  .panel h2 { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; margin-top: 8px; letter-spacing: -.2px; }
+  .panel p { font-size: 9.2pt; line-height: 1.5; color: #3a342c; }
+  .bubble { position: relative; background: #fff; border: 2px solid #14120f; border-radius: 12px;
+            padding: 9px 11px; font-size: 9.2pt; line-height: 1.48; }
+  .bubble::after { content: ""; position: absolute; bottom: -7px; left: 15px; width: 9px; height: 9px;
+                   background: inherit; border-right: 2px solid #14120f; border-bottom: 2px solid #14120f;
+                   transform: rotate(45deg); }
+  .bubble.say { background: #fff6d9; }
+  .bubble.think { background: #eaf2fb; }
+  .bubble.think::after { background: #eaf2fb; }
+  .cap { font-size: 7.2pt; line-height: 1.4; color: #5a5348; border-top: 1px dashed #c2b9a8;
+         padding-top: 6px; margin-top: auto; font-style: italic; }
+  .shot { width: 100%; border: 2px solid #14120f; display: block; }
+  .shot.chico { max-height: 300px; object-fit: contain; object-position: left top; }
+  .shot.fit { max-height: 100%; object-fit: contain; object-position: left top; }
+  .code { font-family: Consolas, monospace; font-size: 7.6pt; background: #14120f; color: #e6e0d2;
+          padding: 8px 10px; line-height: 1.6; }
+  .code .red { color: #ff8f7a; } .code .grn { color: #8fe0a8; } .code .dim { color: #8d8579; }
+  .stats { display: flex; gap: 9px; }
+  .stat { flex: 1; border: 2px solid #14120f; text-align: center; padding: 8px 4px; background: #fff; }
+  .stat b { display: block; font-size: 21pt; line-height: 1; letter-spacing: -1px; font-family: Georgia, serif; }
+  .stat span { font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; color: #5a5348; }
+  .green b { color: #2e7d4f; } .red b { color: #b02a2a; } .blue b { color: #2b4a7d; }
+
+  .fix { display: grid; grid-template-columns: 1fr 1.12fr; gap: 14px; align-items: start; }
+  .fix .left { display: flex; flex-direction: column; gap: 8px; }
+  .owl { width: 46px; height: 46px; flex-shrink: 0; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .box { border: 2px solid #14120f; padding: 9px 10px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+  .box .tag { font-size: 6.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .box.bad { border-color: #b02a2a; background: #fdf1ef; } .box.bad .tag { color: #b02a2a; }
+  .box.good { border-color: #2e7d4f; background: #eef8f1; } .box.good .tag { color: #2e7d4f; }
+  .box .val { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; }
+  .box .sub { font-size: 7.2pt; color: #5a5348; line-height: 1.4; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #14120f;
+          padding-top: 7px; font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase;
+          color: #5a5348; flex-shrink: 0; }
+  .foot b { color: #14120f; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="buho" viewBox="0 0 100 100">
+    <path d="M50 8c-9 0-15 4-18 9-4-1-10 0-14 4 3 1 6 3 8 6-2 3-3 7-3 11 0 20 12 34 27 34s27-14 27-34c0-4-1-8-3-11 2-3 5-5 8-6-4-4-10-5-14-4-3-5-9-9-18-9z" fill="#14120f"/>
+    <ellipse cx="50" cy="52" rx="19" ry="22" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="9" fill="#f7f3ea"/><circle cx="59" cy="35" r="9" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="4" fill="#14120f"/><circle cx="59" cy="35" r="4" fill="#14120f"/>
+    <path d="M50 44l-6 8h12z" fill="#d1521f"/>
+    <path d="M22 46c-4 6-5 13-3 20 6-3 10-8 12-14z" fill="#14120f"/>
+    <path d="M78 46c4 6 5 13 3 20-6-3-10-8-12-14z" fill="#14120f"/>
+    <path d="M44 68c2 3 4 5 6 5s4-2 6-5" stroke="#14120f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 02 / 05 · Ciclo de vida del software</div>
+      <h1>Cinco servidores <em>a mano</em></h1>
+    </div>
+    <div class="badge"><b>OmniRetail</b>infraestructura como código<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <span class="num">01</span>
+      <h2>El problema</h2>
+      <div class="bubble say">OmniRetail necesita cinco servidores, dos bases de datos, dos balanceadores y un bucket. Todo se crea a mano, y el Terraform que existe tiene 130 líneas duplicadas.</div>
+      <p>Cada ambiente se arma distinto y nadie puede reproducir el de producción. Si alguien borra una instancia, no hay código que la vuelva a levantar igual.</p>
+      <div class="cap">Escenario: comercio electrónico con dos aplicaciones (app1 y app2).</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">02</span>
+      <h2>El plan</h2>
+      <p>Reescribir la infraestructura en <b>cinco archivos canónicos</b>: un <code>map(object)</code> con las dos aplicaciones, <code>for_each</code> para todo, condicionales para los componentes opcionales y dos perfiles de dimensionamiento.</p>
+      <div class="code"><span class="dim"># locals.tf</span>
+lookup(local.perfiles, var.ambiente)
+<span class="dim"># main.tf</span>
+for_each = local.instancias</div>
+      <div class="cap">Un solo código: dev y prod salen del mismo repositorio.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">03</span>
+      <h2>La ejecución</h2>
+      <img class="shot chico" src="../evidencias/capturas/03-validacion-planes.png" alt="Consola con terraform fmt, validate y los dos planes">
+      <div class="cap">Evidencia real: <b>fmt -check</b> sin diferencias, <b>validate</b> en verde y los dos planes desde el mismo código — dev 12 recursos (t3.micro, 8 GB) y prod 14 (t3.medium y t3.xlarge, 50 y 150 GB).</div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 02 · Página 1 de 2</span>
+  </div>
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 02 / 05 · El error y la corrección</div>
+      <h1>El estado <em>manda</em></h1>
+    </div>
+    <div class="badge"><b>OmniRetail</b>infraestructura como código<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+        <div class="panel wide">
+      <span class="num">04</span>
+      <h2>El error que apareció</h2>
+      <img class="shot chico" src="../evidencias/capturas/04-plan-vs-estado.png" alt="Consola mostrando el plan de 12 recursos, el error 403 de AWS Academy y el estado con 7 recursos">
+      <p>El plan prometía <b>12 recursos</b>, pero el <code>apply</code> se detuvo al crear el cuarto volumen: la política <b>Pvoclabs2</b> de AWS Academy deniega <code>ec2:RunInstances</code> con un <i>explicit deny</i>. Quedaron <b>7 recursos</b>.</p>
+      <div class="cap">Evidencia real: plan 12 → error 403 UnauthorizedOperation → estado con 7 recursos administrados.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">05</span>
+      <h2>La corrección</h2>
+      <div class="fix">
+        <div class="left">
+          <svg class="owl"><use href="#buho"/></svg>
+          <div class="bubble think">No se puede fingir que los doce recursos existen. Se adapta el código a lo que permite el laboratorio y el informe se corrige al estado real.</div>
+          <div class="code"><span class="red">- El informe decía: 12 recursos</span>
+<span class="grn">+ El estado tiene: 7 recursos</span></div>
+        </div>
+        <div class="ab">
+          <div class="box bad">
+            <div class="tag">Antes de corregir</div>
+            <div class="val">12 recursos</div>
+            <div class="sub">Lo que decía el plan y el primer borrador del informe</div>
+          </div>
+          <div class="box good">
+            <div class="tag">Después de corregir</div>
+            <div class="val">7 recursos</div>
+            <div class="sub">3 EC2 + 2 RDS + 2 Security Groups, más el bucket creado por CLI</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">El bucket S3 se creó por CLI porque la SCP bloquea la lectura de <i>object lock</i>; el informe lo declara así.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">06</span>
+      <h2>El cierre</h2>
+      <div class="stats">
+        <div class="stat green"><b>7</b><span>recursos administrados</span></div>
+        <div class="stat blue"><b>3</b><span>servidores EC2</span></div>
+        <div class="stat"><b>2</b><span>bases RDS</span></div>
+        <div class="stat red"><b>2</b><span>security groups</span></div>
+      </div>
+      <p>Los 3 servidores quedaron en tres zonas de disponibilidad, con Apache instalado. Las 2 bases quedaron disponibles: PostgreSQL 15 y MySQL 8.0. El mismo código, con otro perfil, dimensiona producción.</p>
+      <div class="cap">3 EC2 en us-west-2a/b/c · RDS disponibles · código en <b>02-evaluacion-3/evidencias/codigo</b>.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">07</span>
+      <h2>Lo que aprendí</h2>
+      <div class="stats" style="flex-direction:column;gap:6px">
+        <div class="stat" style="text-align:left;padding:8px 10px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#b02a2a">1.</span> El estado manda: lo que no está en el tfstate no está desplegado.</b></div>
+        <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#d1521f">2.</span> El plan no es el resultado: es una promesa que el apply puede no cumplir.</b></div>
+        <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#2e7d4f">3.</span> Un límite del laboratorio no se esconde: se documenta y se explica.</b></div>
+      </div>
+      <div class="cap">Aprendizajes del despliegue de OmniRetail en AWS Academy.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">08</span>
+      <h2>Cómo reproducirlo</h2>
+      <div class="code">$ terraform fmt -check -recursive      <span class="dim"># sin diferencias</span>
+$ terraform init &amp;&amp; terraform validate  <span class="dim"># Success!</span>
+$ terraform plan -var="ambiente=dev"    <span class="dim"># 12 to add</span>
+$ terraform plan -var="ambiente=prod"   <span class="dim"># 14 to add</span>
+$ terraform state list                  <span class="dim"># 7 recursos reales</span></div>
+      <div class="cap">Código en <b>02-evaluacion-3/evidencias/codigo/</b> · registros del despliegue en <b>evidencias/registros/</b>.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 02 · Página 2 de 2</span>
+  </div>
+</div>
+
+</body>
+</html>

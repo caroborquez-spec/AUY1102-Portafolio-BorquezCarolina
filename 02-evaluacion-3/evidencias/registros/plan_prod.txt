@@ -1,0 +1,933 @@
+data.aws_availability_zones.disponibles: Reading...
+data.aws_ami.al2023: Reading...
+aws_security_group.app["app2"]: Refreshing state... [id=sg-0902fb2bdeda5622c]
+aws_security_group.app["app1"]: Refreshing state... [id=sg-01a77eceb022ee18f]
+data.aws_availability_zones.disponibles: Read complete after 0s [id=us-west-2]
+aws_db_instance.app["app1"]: Refreshing state... [id=db-OAZ3WTCWKYD5YQFMURNN7TLG6I]
+aws_db_instance.app["app2"]: Refreshing state... [id=db-VEQBLZMYVQLWWODKFZLE3KGOBE]
+data.aws_ami.al2023: Read complete after 1s [id=ami-06be97f2bd93ca819]
+aws_instance.servidor["app1-3"]: Refreshing state... [id=i-02d0f170763c1c012]
+aws_instance.servidor["app1-1"]: Refreshing state... [id=i-038333143485098da]
+aws_instance.servidor["app1-2"]: Refreshing state... [id=i-06a1321caa00475e4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.app["app1"] will be updated in-place
+  ~ resource "aws_db_instance" "app" {
+      ~ backup_retention_period               = 0 -> 7
+        id                                    = "db-OAZ3WTCWKYD5YQFMURNN7TLG6I"
+      ~ instance_class                        = "db.t3.micro" -> "db.t3.small"
+      ~ multi_az                              = false -> true
+      ~ publicly_accessible                   = true -> false
+      ~ tags                                  = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+            "Aplicacion" = "app1"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+            "Name"       = "omniretail-app1-db-cb"
+            "Proyecto"   = "OmniRetail"
+        }
+      ~ tags_all                              = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            # (5 unchanged elements hidden)
+        }
+      ~ vpc_security_group_ids                = [
+          - "sg-01a77eceb022ee18f",
+        ] -> (known after apply)
+        # (66 unchanged attributes hidden)
+    }
+
+  # aws_db_instance.app["app2"] will be updated in-place
+  ~ resource "aws_db_instance" "app" {
+      ~ backup_retention_period               = 0 -> 7
+        id                                    = "db-VEQBLZMYVQLWWODKFZLE3KGOBE"
+      ~ instance_class                        = "db.t3.micro" -> "db.t3.small"
+      ~ multi_az                              = false -> true
+      ~ publicly_accessible                   = true -> false
+      ~ tags                                  = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+            "Aplicacion" = "app2"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+            "Name"       = "omniretail-app2-db-cb"
+            "Proyecto"   = "OmniRetail"
+        }
+      ~ tags_all                              = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            # (5 unchanged elements hidden)
+        }
+      ~ vpc_security_group_ids                = [
+          - "sg-0902fb2bdeda5622c",
+        ] -> (known after apply)
+        # (66 unchanged attributes hidden)
+    }
+
+  # aws_elb.app["app1"] will be created
+  + resource "aws_elb" "app" {
+      + arn                         = (known after apply)
+      + availability_zones          = [
+          + "us-west-2a",
+          + "us-west-2b",
+          + "us-west-2c",
+        ]
+      + connection_draining         = false
+      + connection_draining_timeout = 300
+      + cross_zone_load_balancing   = true
+      + desync_mitigation_mode      = "defensive"
+      + dns_name                    = (known after apply)
+      + id                          = (known after apply)
+      + idle_timeout                = 60
+      + instances                   = [
+          + "i-02d0f170763c1c012",
+          + "i-038333143485098da",
+          + "i-06a1321caa00475e4",
+        ]
+      + internal                    = (known after apply)
+      + name                        = "omniretail-prod-app1-cb"
+      + name_prefix                 = (known after apply)
+      + security_groups             = (known after apply)
+      + source_security_group       = (known after apply)
+      + source_security_group_id    = (known after apply)
+      + subnets                     = (known after apply)
+      + tags                        = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app1"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-app1-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all                    = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app1"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-app1-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + zone_id                     = (known after apply)
+
+      + health_check {
+          + healthy_threshold   = 2
+          + interval            = 30
+          + target              = "HTTP:80/"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + listener {
+          + instance_port      = 80
+          + instance_protocol  = "HTTP"
+          + lb_port            = 80
+          + lb_protocol        = "HTTP"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_elb.app["app2"] will be created
+  + resource "aws_elb" "app" {
+      + arn                         = (known after apply)
+      + availability_zones          = [
+          + "us-west-2a",
+          + "us-west-2b",
+        ]
+      + connection_draining         = false
+      + connection_draining_timeout = 300
+      + cross_zone_load_balancing   = true
+      + desync_mitigation_mode      = "defensive"
+      + dns_name                    = (known after apply)
+      + id                          = (known after apply)
+      + idle_timeout                = 60
+      + instances                   = (known after apply)
+      + internal                    = (known after apply)
+      + name                        = "omniretail-prod-app2-cb"
+      + name_prefix                 = (known after apply)
+      + security_groups             = (known after apply)
+      + source_security_group       = (known after apply)
+      + source_security_group_id    = (known after apply)
+      + subnets                     = (known after apply)
+      + tags                        = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-app2-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all                    = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-app2-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + zone_id                     = (known after apply)
+
+      + health_check {
+          + healthy_threshold   = 2
+          + interval            = 30
+          + target              = "HTTP:80/"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + listener {
+          + instance_port      = 80
+          + instance_protocol  = "HTTP"
+          + lb_port            = 80
+          + lb_protocol        = "HTTP"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_instance.servidor["app1-1"] will be updated in-place
+  ~ resource "aws_instance" "servidor" {
+        id                                   = "i-038333143485098da"
+      ~ instance_type                        = "t3.micro" -> "t3.medium"
+      ~ public_dns                           = "ec2-34-221-59-245.us-west-2.compute.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "34.221.59.245" -> (known after apply)
+      ~ tags                                 = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+            "Aplicacion" = "app1"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+            "Name"       = "omniretail-app1-server-cb-1"
+            "Proyecto"   = "OmniRetail"
+            "Zona"       = "us-west-2a"
+        }
+      ~ tags_all                             = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            # (6 unchanged elements hidden)
+        }
+      ~ user_data                            = "0a473cbc77eb53cedd6731b8930141cf9475aaae" -> "33667a6b77a442e758e7a0499eb19e526a991b9d"
+      ~ vpc_security_group_ids               = [
+          - "sg-01a77eceb022ee18f",
+        ] -> (known after apply)
+        # (34 unchanged attributes hidden)
+
+      ~ root_block_device {
+          ~ tags                  = {
+              - "Ambiente"   = "DEVELOP" -> null
+              - "CostCenter" = "CC-DEVELOP-CB" -> null
+            }
+            # (10 unchanged attributes hidden)
+        }
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # aws_instance.servidor["app1-2"] will be updated in-place
+  ~ resource "aws_instance" "servidor" {
+        id                                   = "i-06a1321caa00475e4"
+      ~ instance_type                        = "t3.micro" -> "t3.medium"
+      ~ public_dns                           = "ec2-54-213-114-55.us-west-2.compute.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "54.213.114.55" -> (known after apply)
+      ~ tags                                 = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+            "Aplicacion" = "app1"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+            "Name"       = "omniretail-app1-server-cb-2"
+            "Proyecto"   = "OmniRetail"
+            "Zona"       = "us-west-2b"
+        }
+      ~ tags_all                             = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            # (6 unchanged elements hidden)
+        }
+      ~ user_data                            = "a558db251bd8bbeb81a6b81d8e16cae2b04686b5" -> "f4e733977ecacea7d5170aea546a786997b16686"
+      ~ vpc_security_group_ids               = [
+          - "sg-01a77eceb022ee18f",
+        ] -> (known after apply)
+        # (34 unchanged attributes hidden)
+
+      ~ root_block_device {
+          ~ tags                  = {
+              - "Ambiente"   = "DEVELOP" -> null
+              - "CostCenter" = "CC-DEVELOP-CB" -> null
+            }
+            # (10 unchanged attributes hidden)
+        }
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # aws_instance.servidor["app1-3"] will be updated in-place
+  ~ resource "aws_instance" "servidor" {
+        id                                   = "i-02d0f170763c1c012"
+      ~ instance_type                        = "t3.micro" -> "t3.medium"
+      ~ public_dns                           = "ec2-35-91-164-245.us-west-2.compute.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "35.91.164.245" -> (known after apply)
+      ~ tags                                 = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+            "Aplicacion" = "app1"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+            "Name"       = "omniretail-app1-server-cb-3"
+            "Proyecto"   = "OmniRetail"
+            "Zona"       = "us-west-2c"
+        }
+      ~ tags_all                             = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            # (6 unchanged elements hidden)
+        }
+      ~ user_data                            = "70233faf125432c5e41d1946395c7a1642b8df06" -> "92ca0fc994584096279d228146da204708515874"
+      ~ vpc_security_group_ids               = [
+          - "sg-01a77eceb022ee18f",
+        ] -> (known after apply)
+        # (34 unchanged attributes hidden)
+
+      ~ root_block_device {
+          ~ tags                  = {
+              - "Ambiente"   = "DEVELOP" -> null
+              - "CostCenter" = "CC-DEVELOP-CB" -> null
+            }
+            # (10 unchanged attributes hidden)
+        }
+
+        # (7 unchanged blocks hidden)
+    }
+
+  # aws_instance.servidor["app2-1"] will be created
+  + resource "aws_instance" "servidor" {
+      + ami                                  = "ami-06be97f2bd93ca819"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = "us-west-2a"
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.xlarge"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-app2-server-cb-1"
+          + "Proyecto"   = "OmniRetail"
+          + "Zona"       = "us-west-2a"
+        }
+      + tags_all                             = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-app2-server-cb-1"
+          + "Proyecto"   = "OmniRetail"
+          + "Zona"       = "us-west-2a"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "32a76a0c04c924937bfd0700655f4b4aa1c4de89"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = (known after apply)
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 150
+          + volume_type           = "gp3"
+        }
+    }
+
+  # aws_instance.servidor["app2-2"] will be created
+  + resource "aws_instance" "servidor" {
+      + ami                                  = "ami-06be97f2bd93ca819"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = (known after apply)
+      + availability_zone                    = "us-west-2b"
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.xlarge"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-app2-server-cb-2"
+          + "Proyecto"   = "OmniRetail"
+          + "Zona"       = "us-west-2b"
+        }
+      + tags_all                             = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app2"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-app2-server-cb-2"
+          + "Proyecto"   = "OmniRetail"
+          + "Zona"       = "us-west-2b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = "0dbd8f93fd04833bf1039651f7ade7c2bf8c17e8"
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = (known after apply)
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 150
+          + volume_type           = "gp3"
+        }
+    }
+
+  # aws_s3_bucket.assets["app1"] will be created
+  + resource "aws_s3_bucket" "assets" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "omniretail-assets-app1-cb"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app1"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-assets-app1-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all                    = {
+          + "Ambiente"   = "PRODUCTION"
+          + "Aplicacion" = "app1"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-assets-app1-cb"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_policy.assets["app1"] will be created
+  + resource "aws_s3_bucket_policy" "assets" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.assets["app1"] will be created
+  + resource "aws_s3_bucket_public_access_block" "assets" {
+      + block_public_acls       = true
+      + block_public_policy     = false
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = false
+    }
+
+  # aws_s3_bucket_website_configuration.assets["app1"] will be created
+  + resource "aws_s3_bucket_website_configuration" "assets" {
+      + bucket           = (known after apply)
+      + id               = (known after apply)
+      + routing_rules    = (known after apply)
+      + website_domain   = (known after apply)
+      + website_endpoint = (known after apply)
+
+      + index_document {
+          + suffix = "index.html"
+        }
+
+      + routing_rule (known after apply)
+    }
+
+  # aws_s3_object.imagen["app1"] will be created
+  + resource "aws_s3_object" "imagen" {
+      + acl                    = (known after apply)
+      + arn                    = (known after apply)
+      + bucket                 = (known after apply)
+      + bucket_key_enabled     = (known after apply)
+      + checksum_crc32         = (known after apply)
+      + checksum_crc32c        = (known after apply)
+      + checksum_crc64nvme     = (known after apply)
+      + checksum_sha1          = (known after apply)
+      + checksum_sha256        = (known after apply)
+      + content_type           = "image/png"
+      + etag                   = "20f7ffeb0552298cd41c0c0de75a9939"
+      + force_destroy          = false
+      + id                     = (known after apply)
+      + key                    = "arquitectura/omniretail-arquitectura.png"
+      + kms_key_id             = (known after apply)
+      + server_side_encryption = (known after apply)
+      + source                 = "./diagrama_omniretail_arquitectura.png"
+      + storage_class          = (known after apply)
+      + tags                   = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "app1-arquitectura"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all               = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "app1-arquitectura"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + version_id             = (known after apply)
+    }
+
+  # aws_s3_object.index["app1"] will be created
+  + resource "aws_s3_object" "index" {
+      + acl                    = (known after apply)
+      + arn                    = (known after apply)
+      + bucket                 = (known after apply)
+      + bucket_key_enabled     = (known after apply)
+      + checksum_crc32         = (known after apply)
+      + checksum_crc32c        = (known after apply)
+      + checksum_crc64nvme     = (known after apply)
+      + checksum_sha1          = (known after apply)
+      + checksum_sha256        = (known after apply)
+      + content                = "<html><body style='font-family:Arial'><h1>OmniRetail SpA - APP1</h1><p>Bucket de assets del ambiente PROD - estudiante CB</p><img src='arquitectura/omniretail-arquitectura.png' width='900'></body></html>"
+      + content_type           = "text/html"
+      + etag                   = (known after apply)
+      + force_destroy          = false
+      + id                     = (known after apply)
+      + key                    = "index.html"
+      + kms_key_id             = (known after apply)
+      + server_side_encryption = (known after apply)
+      + storage_class          = (known after apply)
+      + tags                   = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "app1-index"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all               = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "app1-index"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + version_id             = (known after apply)
+    }
+
+  # aws_security_group.app["app1"] must be replaced
+-/+ resource "aws_security_group" "app" {
+      ~ arn                    = "arn:aws:ec2:us-west-2:812820832798:security-group/sg-01a77eceb022ee18f" -> (known after apply)
+      ~ id                     = "sg-01a77eceb022ee18f" -> (known after apply)
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Base de datos relacional"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 5432
+            },
+            # (1 unchanged element hidden)
+        ]
+      ~ name                   = "omniretail-dev-cb-sg-app1" -> "omniretail-prod-cb-sg-app1" # forces replacement
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "812820832798" -> (known after apply)
+      ~ tags                   = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+          ~ "Name"       = "omniretail-dev-cb-sg-app1" -> "omniretail-prod-cb-sg-app1"
+            "Proyecto"   = "OmniRetail"
+        }
+      ~ tags_all               = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+          ~ "Name"       = "omniretail-dev-cb-sg-app1" -> "omniretail-prod-cb-sg-app1"
+            # (3 unchanged elements hidden)
+        }
+      ~ vpc_id                 = "vpc-006af8f0cff093560" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_security_group.app["app2"] must be replaced
+-/+ resource "aws_security_group" "app" {
+      ~ arn                    = "arn:aws:ec2:us-west-2:812820832798:security-group/sg-0902fb2bdeda5622c" -> (known after apply)
+      ~ id                     = "sg-0902fb2bdeda5622c" -> (known after apply)
+      ~ ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Base de datos relacional"
+              - from_port        = 3306
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 3306
+            },
+            # (1 unchanged element hidden)
+        ]
+      ~ name                   = "omniretail-dev-cb-sg-app2" -> "omniretail-prod-cb-sg-app2" # forces replacement
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "812820832798" -> (known after apply)
+      ~ tags                   = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+            "Estudiante" = "CB"
+            "ManagedBy"  = "Terraform"
+          ~ "Name"       = "omniretail-dev-cb-sg-app2" -> "omniretail-prod-cb-sg-app2"
+            "Proyecto"   = "OmniRetail"
+        }
+      ~ tags_all               = {
+          ~ "Ambiente"   = "DEVELOP" -> "PRODUCTION"
+          ~ "CostCenter" = "CC-DEVELOP-CB" -> "CC-PRODUCTION-CB"
+          ~ "Name"       = "omniretail-dev-cb-sg-app2" -> "omniretail-prod-cb-sg-app2"
+            # (3 unchanged elements hidden)
+        }
+      ~ vpc_id                 = "vpc-006af8f0cff093560" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_security_group.datos["app1"] will be created
+  + resource "aws_security_group" "datos" {
+      + arn                    = (known after apply)
+      + description            = "Acceso a la base de datos de app1 solo desde sus servidores"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "Puerto de la base desde los servidores de la aplicacion"
+              + from_port        = 5432
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 5432
+            },
+        ]
+      + name                   = "omniretail-prod-cb-sg-datos-app1"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-cb-sg-datos-app1"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all               = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-cb-sg-datos-app1"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.datos["app2"] will be created
+  + resource "aws_security_group" "datos" {
+      + arn                    = (known after apply)
+      + description            = "Acceso a la base de datos de app2 solo desde sus servidores"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "Puerto de la base desde los servidores de la aplicacion"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 3306
+            },
+        ]
+      + name                   = "omniretail-prod-cb-sg-datos-app2"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-cb-sg-datos-app2"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + tags_all               = {
+          + "Ambiente"   = "PRODUCTION"
+          + "CostCenter" = "CC-PRODUCTION-CB"
+          + "Estudiante" = "CB"
+          + "ManagedBy"  = "Terraform"
+          + "Name"       = "omniretail-prod-cb-sg-datos-app2"
+          + "Proyecto"   = "OmniRetail"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+Plan: 14 to add, 5 to change, 2 to destroy.
+
+Changes to Outputs:
+  ~ ips_publicas             = [
+      - "34.221.59.245",
+      - "54.213.114.55",
+      - "35.91.164.245",
+      + (known after apply),
+      + (known after apply),
+      + (known after apply),
+      + (known after apply),
+      + (known after apply),
+    ]
+  ~ resumen_despliegue       = {
+      ~ ambiente         = "dev" -> "prod"
+      ~ balanceadores    = 0 -> 2
+      ~ perfil           = "DEVELOP" -> "PRODUCTION"
+        # (2 unchanged attributes hidden)
+    }
+  ~ servidores_web           = [
+      ~ {
+          ~ ip     = "34.221.59.245" -> (known after apply)
+          ~ url    = "http://34.221.59.245" -> (known after apply)
+            # (3 unchanged attributes hidden)
+        },
+      ~ {
+          ~ ip     = "54.213.114.55" -> (known after apply)
+          ~ url    = "http://54.213.114.55" -> (known after apply)
+            # (3 unchanged attributes hidden)
+        },
+      ~ {
+          ~ ip     = "35.91.164.245" -> (known after apply)
+          ~ url    = "http://35.91.164.245" -> (known after apply)
+            # (3 unchanged attributes hidden)
+        },
+      + {
+          + clave  = "app2-1"
+          + ip     = (known after apply)
+          + nombre = "omniretail-app2-server-cb-1"
+          + url    = (known after apply)
+          + zona   = "us-west-2a"
+        },
+      + {
+          + clave  = "app2-2"
+          + ip     = (known after apply)
+          + nombre = "omniretail-app2-server-cb-2"
+          + url    = (known after apply)
+          + zona   = "us-west-2b"
+        },
+    ]
+  ~ urls_balanceadores       = {
+      + app1 = (known after apply)
+      + app2 = (known after apply)
+    }
+  ~ urls_buckets             = [
+      + "https://omniretail-assets-app1-cb.s3.us-west-2.amazonaws.com",
+    ]
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: prodC.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "prodC.tfplan"

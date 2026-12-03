@@ -1,0 +1,8 @@
+Comando: aws s3 ls --recursive + HEAD publico
+---
+2026-11-30 01:37:43   44.3 KiB arquitectura/omniretail-arquitectura.png
+2026-11-30 01:37:44  202 Bytes index.html
+{"Version":"2012-10-17","Statement":[{"Sid":"LecturaPublicaAssets","Effect":"Allow","Principal":"*","Action":"s3:GetObject","Resource":"arn:aws:s3:::omniretail-assets-app1-cb/*"}]}
+
+index.html -> HTTP 200 (202 bytes)
+imagen      -> HTTP 200 (45330 bytes)
