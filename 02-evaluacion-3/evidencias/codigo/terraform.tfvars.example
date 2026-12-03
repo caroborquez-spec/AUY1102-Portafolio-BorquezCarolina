@@ -1,0 +1,9 @@
+# Copiar como terraform.tfvars y completar. El archivo real NO se sube al repositorio.
+# Tambien se puede usar la variable de entorno: export TF_VAR_db_passwords='{"app1":"...","app2":"..."}'
+alumno_iniciales = "cb"
+ambiente         = "dev"
+
+db_passwords = {
+  app1 = "CAMBIAR-contrasena-segura-1"
+  app2 = "CAMBIAR-contrasena-segura-2"
+}
