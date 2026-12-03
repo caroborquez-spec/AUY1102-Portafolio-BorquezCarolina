@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómic 03 — Pipeline de cuatro puertas</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { display: none; }
+  body { background: #f7f3ea; font-family: "Segoe UI", system-ui, sans-serif; color: #14120f; }
+
+  .page { width: 794px; height: 1123px; background: #f7f3ea; padding: 26px 28px 18px;
+          display: flex; flex-direction: column; gap: 11px; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+          border-bottom: 3px solid #14120f; padding-bottom: 9px; flex-shrink: 0; }
+  .kicker { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #d1521f; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: .96; letter-spacing: -.7px; margin-top: 5px; }
+  h1 em { font-style: italic; color: #2b4a7d; }
+  .badge { text-align: right; font-size: 6.6pt; line-height: 1.5; color: #5a5348; flex-shrink: 0; }
+  .badge b { display: block; font-size: 13pt; color: #14120f; letter-spacing: -.4px; font-family: Georgia, serif; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-content: start; }
+  .page:nth-of-type(2) .grid { align-content: space-between; }
+  .panel { border: 2.5px solid #14120f; background: #fffdf8; padding: 13px 14px 10px;
+           position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  .panel.wide { grid-column: 1 / -1; }
+  .num { position: absolute; top: -2.5px; left: -2.5px; background: #14120f; color: #f7f3ea;
+         font-size: 6.4pt; font-weight: 700; padding: 3px 7px; letter-spacing: .12em; }
+  .panel h2 { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; margin-top: 8px; letter-spacing: -.2px; }
+  .panel p { font-size: 9.2pt; line-height: 1.5; color: #3a342c; }
+  .bubble { position: relative; background: #fff; border: 2px solid #14120f; border-radius: 12px;
+            padding: 9px 11px; font-size: 9.2pt; line-height: 1.48; }
+  .bubble::after { content: ""; position: absolute; bottom: -7px; left: 15px; width: 9px; height: 9px;
+                   background: inherit; border-right: 2px solid #14120f; border-bottom: 2px solid #14120f;
+                   transform: rotate(45deg); }
+  .bubble.say { background: #fff6d9; }
+  .bubble.think { background: #eaf2fb; }
+  .bubble.think::after { background: #eaf2fb; }
+  .cap { font-size: 7.2pt; line-height: 1.4; color: #5a5348; border-top: 1px dashed #c2b9a8;
+         padding-top: 6px; margin-top: auto; font-style: italic; }
+  .shot { width: 100%; border: 2px solid #14120f; display: block; }
+  .shot.chico { max-height: 300px; object-fit: contain; object-position: left top; }
+  .shot.web { max-height: 268px; object-fit: cover; object-position: top left; }
+  .shot.fit { max-height: 100%; object-fit: contain; object-position: left top; }
+  .code { font-family: Consolas, monospace; font-size: 7.6pt; background: #14120f; color: #e6e0d2;
+          padding: 8px 10px; line-height: 1.6; }
+  .code .red { color: #ff8f7a; } .code .grn { color: #8fe0a8; } .code .dim { color: #8d8579; }
+  .stats { display: flex; gap: 9px; }
+  .stat { flex: 1; border: 2px solid #14120f; text-align: center; padding: 8px 4px; background: #fff; }
+  .stat b { display: block; font-size: 21pt; line-height: 1; letter-spacing: -1px; font-family: Georgia, serif; }
+  .stat span { font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; color: #5a5348; }
+  .green b { color: #2e7d4f; } .red b { color: #b02a2a; } .blue b { color: #2b4a7d; }
+
+  .fix { display: grid; grid-template-columns: 1fr 1.12fr; gap: 14px; align-items: start; }
+  .fix .left { display: flex; flex-direction: column; gap: 8px; }
+  .owl { width: 46px; height: 46px; flex-shrink: 0; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .box { border: 2px solid #14120f; padding: 9px 10px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+  .box .tag { font-size: 6.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .box.bad { border-color: #b02a2a; background: #fdf1ef; } .box.bad .tag { color: #b02a2a; }
+  .box.good { border-color: #2e7d4f; background: #eef8f1; } .box.good .tag { color: #2e7d4f; }
+  .box .val { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; }
+  .box .sub { font-size: 7.2pt; color: #5a5348; line-height: 1.4; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #14120f;
+          padding-top: 7px; font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase;
+          color: #5a5348; flex-shrink: 0; }
+  .foot b { color: #14120f; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="buho" viewBox="0 0 100 100">
+    <path d="M50 8c-9 0-15 4-18 9-4-1-10 0-14 4 3 1 6 3 8 6-2 3-3 7-3 11 0 20 12 34 27 34s27-14 27-34c0-4-1-8-3-11 2-3 5-5 8-6-4-4-10-5-14-4-3-5-9-9-18-9z" fill="#14120f"/>
+    <ellipse cx="50" cy="52" rx="19" ry="22" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="9" fill="#f7f3ea"/><circle cx="59" cy="35" r="9" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="4" fill="#14120f"/><circle cx="59" cy="35" r="4" fill="#14120f"/>
+    <path d="M50 44l-6 8h12z" fill="#d1521f"/>
+    <path d="M22 46c-4 6-5 13-3 20 6-3 10-8 12-14z" fill="#14120f"/>
+    <path d="M78 46c4 6 5 13 3 20-6-3-10-8-12-14z" fill="#14120f"/>
+    <path d="M44 68c2 3 4 5 6 5s4-2 6-5" stroke="#14120f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 03 / 05 · Ciclo de vida del software</div>
+      <h1>Cuatro puertas, <em>cero excusas</em></h1>
+    </div>
+    <div class="badge"><b>GitHub Actions</b>integración continua<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <span class="num">01</span>
+      <h2>El problema</h2>
+      <div class="bubble say">Las cuatro puertas existen: pruebas, estilo, seguridad y dependencias. Pero se corren a mano, y un push apurado las salta sin que nadie se dé cuenta.</div>
+      <p>Una regla que solo vive en la cabeza de quien la recuerda no es una regla: es una costumbre. El equipo necesita que la máquina la haga cumplir sola.</p>
+      <div class="cap">Proyecto BiblioTech · repositorio público.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">02</span>
+      <h2>El plan</h2>
+      <p>Un workflow en <code>.github/workflows/</code> que se dispara en cada push y en cada pull request. Corre sobre Ubuntu con Python 3.12 e instala las dependencias desde caché.</p>
+      <div class="code"><span class="dim"># calidad.yml</span>
+on: [push, pull_request]
+steps:
+  - pytest   <span class="dim"># puerta 1</span>
+  - flake8   <span class="dim"># puerta 2</span>
+  - bandit   <span class="dim"># puerta 3</span>
+  - pip-audit <span class="dim"># puerta 4</span></div>
+      <div class="cap">Si una puerta falla, el pull request no se puede fusionar.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">03</span>
+      <h2>La ejecución</h2>
+      <img class="shot web" src="../evidencias/capturas/run_verde_pasos.png" alt="Página del job en GitHub Actions con las cuatro puertas en verde">
+      <div class="cap">Evidencia real: run #3 en <b>Success</b> (27 s) con las cuatro puertas en verde — pytest 30 pruebas, flake8 sin hallazgos, bandit sin issues y pip-audit sin vulnerabilidades.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 03 · Página 1 de 2</span>
+  </div>
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 03 / 05 · El error y la corrección</div>
+      <h1>El pipeline <em>no negocia</em></h1>
+    </div>
+    <div class="badge"><b>GitHub Actions</b>integración continua<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel wide">
+      <span class="num">04</span>
+      <h2>El error que apareció</h2>
+      <img class="shot web" src="../evidencias/capturas/run_rojo.png" alt="Run de GitHub Actions en rojo por la puerta de estilo">
+      <p>Para comprobar que el pipeline realmente frena algo, se agregó <b>a propósito</b> una línea de 156 caracteres. La puerta 2 la atrapó al instante: <code>E501 line too long (156 &gt; 100)</code>, y el run terminó en rojo a los <b>19 s</b>.</p>
+      <div class="cap">Evidencia real: run #2 en rojo · Puerta 2 — estilo (flake8) · E501 line too long (156 &gt; 100 characters).</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">05</span>
+      <h2>La corrección</h2>
+      <div class="fix">
+        <div class="left">
+          <svg class="owl"><use href="#buho"/></svg>
+          <div class="bubble think">No se relaja la regla para que pase: se corrige el código. El estilo se arregla, no se negocia.</div>
+          <div class="code"><span class="red">- VALIDACION_DEMASIADO_LARGA = "…156 caracteres"</span>
+<span class="grn">+ (línea eliminada)</span></div>
+        </div>
+        <div class="ab">
+          <div class="box bad">
+            <div class="tag">Antes de corregir</div>
+            <div class="val">Run en rojo</div>
+            <div class="sub">E501 · 19 s · el pull request queda bloqueado</div>
+          </div>
+          <div class="box good">
+            <div class="tag">Después de corregir</div>
+            <div class="val">Run en verde</div>
+            <div class="sub">31 s · las cuatro puertas vuelven a pasar</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Corregir el código y volver a empujar: el mismo pipeline que frenó, ahora aprueba.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">06</span>
+      <h2>El cierre</h2>
+      <div class="stats">
+        <div class="stat green"><b>4</b><span>puertas automáticas</span></div>
+        <div class="stat blue"><b>30</b><span>pruebas en cada run</span></div>
+        <div class="stat"><b>27 s</b><span>duración del run</span></div>
+        <div class="stat red"><b>1</b><span>fallo atrapado</span></div>
+      </div>
+      <p>Tres ejecuciones reales: verde, rojo y verde otra vez. El pipeline no depende de que alguien se acuerde de correr los comandos: corre solo, en cada push y en cada pull request.</p>
+      <div class="cap">Workflow en <b>.github/workflows/calidad.yml</b> · proyecto en <b>03-pipeline-github-actions/proyecto/</b>.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">07</span>
+      <h2>Lo que aprendí</h2>
+      <div class="stats" style="flex-direction:column;gap:6px">
+        <div class="stat" style="text-align:left;padding:8px 10px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#b02a2a">1.</span> Una regla que no corre sola se olvida.</b></div>
+        <div class="stat" style="text-align:left;padding:8px 10px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#d1521f">2.</span> El pipeline se prueba rompiéndolo a propósito.</b></div>
+        <div class="stat" style="text-align:left;padding:8px 10px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#2e7d4f">3.</span> Un rojo a tiempo es más barato que un bug en producción.</b></div>
+      </div>
+      <div class="cap">Aprendizajes de integrar las cuatro puertas en Actions.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">08</span>
+      <h2>Cómo reproducirlo</h2>
+      <div class="code">$ git push origin mi-rama
+<span class="dim"># el workflow corre solo</span>
+$ gh run list
+$ gh run watch
+<span class="dim"># o con dispatcher manual:</span>
+$ gh workflow run calidad.yml</div>
+      <div class="cap">Workflow en <b>.github/workflows/calidad.yml</b>.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 03 · Página 2 de 2</span>
+  </div>
+</div>
+
+</body>
+</html>
