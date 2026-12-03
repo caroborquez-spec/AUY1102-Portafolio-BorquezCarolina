@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secretos y entorno
+.env
+.env.*
+*.tfvars
+!*.tfvars.example
+*.key
+*.pem
+
+# Estado de Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
