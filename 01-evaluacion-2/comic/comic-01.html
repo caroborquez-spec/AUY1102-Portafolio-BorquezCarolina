@@ -22,6 +22,7 @@
   .badge b { display: block; font-size: 13pt; color: #14120f; letter-spacing: -.4px; font-family: Georgia, serif; }
 
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-content: start; }
+  .page:nth-of-type(2) .grid { align-content: space-between; }
   .panel { border: 2.5px solid #14120f; background: #fffdf8; padding: 13px 14px 10px;
            position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
   .panel.wide { grid-column: 1 / -1; }
@@ -193,6 +194,17 @@ $ pip install -r requirements-dev.txt
         <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#2e7d4f">3.</span> Las 4 puertas frenan el error antes de producción.</b></div>
       </div>
       <div class="cap">Aprendizajes del proceso de pruebas sobre BiblioTech.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">08</span>
+      <h2>Cómo reproducirlo</h2>
+      <div class="code">$ python -m venv .venv &amp;&amp; .venv/Scripts/activate
+$ pip install -r requirements-dev.txt
+$ python -m pytest -q          <span class="dim"># 30 passed</span>
+$ python -m flake8 --count     <span class="dim"># 0</span>
+$ python -m bandit -r bibliotech  <span class="dim"># No issues identified</span></div>
+      <div class="cap">Evidencias completas en <b>01-evaluacion-2/evidencias/</b> · código de los tests en <b>evidencias/codigo/</b>.</div>
     </div>
   </div>
 
