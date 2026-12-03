@@ -84,3 +84,7 @@ def autenticar(conexion, rut, clave):
 def generar_token_sesion():
     """Genera un token de sesión criptográficamente seguro."""
     return secrets.token_hex(16)
+
+
+# nota temporal para demostrar la puerta de estilo
+VALIDACION_DEMASIADO_LARGA = "esta linea se escribio a proposito con mas de ciento veinte caracteres para que la puerta de flake8 la detecte en el pipeline"
