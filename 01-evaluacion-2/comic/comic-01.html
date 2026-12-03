@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómic 01 — Pruebas unitarias BiblioTech</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { display: none; }
+  body { background: #f7f3ea; font-family: "Segoe UI", system-ui, sans-serif; color: #14120f; }
+
+  .page { width: 794px; height: 1123px; background: #f7f3ea; padding: 26px 28px 18px;
+          display: flex; flex-direction: column; gap: 11px; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+          border-bottom: 3px solid #14120f; padding-bottom: 9px; flex-shrink: 0; }
+  .kicker { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #d1521f; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: .96; letter-spacing: -.7px; margin-top: 5px; }
+  h1 em { font-style: italic; color: #2b4a7d; }
+  .badge { text-align: right; font-size: 6.6pt; line-height: 1.5; color: #5a5348; flex-shrink: 0; }
+  .badge b { display: block; font-size: 13pt; color: #14120f; letter-spacing: -.4px; font-family: Georgia, serif; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-content: start; }
+  .panel { border: 2.5px solid #14120f; background: #fffdf8; padding: 13px 14px 10px;
+           position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  .panel.wide { grid-column: 1 / -1; }
+  .num { position: absolute; top: -2.5px; left: -2.5px; background: #14120f; color: #f7f3ea;
+         font-size: 6.4pt; font-weight: 700; padding: 3px 7px; letter-spacing: .12em; }
+  .panel h2 { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; margin-top: 8px; letter-spacing: -.2px; }
+  .panel p { font-size: 9.2pt; line-height: 1.5; color: #3a342c; }
+  .bubble { position: relative; background: #fff; border: 2px solid #14120f; border-radius: 12px;
+            padding: 9px 11px; font-size: 9.2pt; line-height: 1.48; }
+  .bubble::after { content: ""; position: absolute; bottom: -7px; left: 15px; width: 9px; height: 9px;
+                   background: inherit; border-right: 2px solid #14120f; border-bottom: 2px solid #14120f;
+                   transform: rotate(45deg); }
+  .bubble.say { background: #fff6d9; }
+  .bubble.think { background: #eaf2fb; }
+  .bubble.think::after { background: #eaf2fb; }
+  .cap { font-size: 7.2pt; line-height: 1.4; color: #5a5348; border-top: 1px dashed #c2b9a8;
+         padding-top: 6px; margin-top: auto; font-style: italic; }
+  .shot { width: 100%; border: 2px solid #14120f; display: block; }
+  .shot.fit { max-height: 100%; object-fit: contain; object-position: left top; }
+  .code { font-family: Consolas, monospace; font-size: 7.6pt; background: #14120f; color: #e6e0d2;
+          padding: 8px 10px; line-height: 1.6; }
+  .code .red { color: #ff8f7a; } .code .grn { color: #8fe0a8; } .code .dim { color: #8d8579; }
+  .stats { display: flex; gap: 9px; }
+  .stat { flex: 1; border: 2px solid #14120f; text-align: center; padding: 8px 4px; background: #fff; }
+  .stat b { display: block; font-size: 21pt; line-height: 1; letter-spacing: -1px; font-family: Georgia, serif; }
+  .stat span { font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; color: #5a5348; }
+  .green b { color: #2e7d4f; } .red b { color: #b02a2a; } .blue b { color: #2b4a7d; }
+
+  .fix { display: grid; grid-template-columns: 1fr 1.12fr; gap: 14px; align-items: start; }
+  .fix .left { display: flex; flex-direction: column; gap: 8px; }
+  .owl { width: 46px; height: 46px; flex-shrink: 0; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .box { border: 2px solid #14120f; padding: 9px 10px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+  .box .tag { font-size: 6.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .box.bad { border-color: #b02a2a; background: #fdf1ef; } .box.bad .tag { color: #b02a2a; }
+  .box.good { border-color: #2e7d4f; background: #eef8f1; } .box.good .tag { color: #2e7d4f; }
+  .box .val { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; }
+  .box .sub { font-size: 7.2pt; color: #5a5348; line-height: 1.4; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #14120f;
+          padding-top: 7px; font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase;
+          color: #5a5348; flex-shrink: 0; }
+  .foot b { color: #14120f; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="buho" viewBox="0 0 100 100">
+    <path d="M50 8c-9 0-15 4-18 9-4-1-10 0-14 4 3 1 6 3 8 6-2 3-3 7-3 11 0 20 12 34 27 34s27-14 27-34c0-4-1-8-3-11 2-3 5-5 8-6-4-4-10-5-14-4-3-5-9-9-18-9z" fill="#14120f"/>
+    <ellipse cx="50" cy="52" rx="19" ry="22" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="9" fill="#f7f3ea"/><circle cx="59" cy="35" r="9" fill="#f7f3ea"/>
+    <circle cx="41" cy="35" r="4" fill="#14120f"/><circle cx="59" cy="35" r="4" fill="#14120f"/>
+    <path d="M50 44l-6 8h12z" fill="#d1521f"/>
+    <path d="M22 46c-4 6-5 13-3 20 6-3 10-8 12-14z" fill="#14120f"/>
+    <path d="M78 46c4 6 5 13 3 20-6-3-10-8-12-14z" fill="#14120f"/>
+    <path d="M44 68c2 3 4 5 6 5s4-2 6-5" stroke="#14120f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 01 / 05 · Ciclo de vida del software</div>
+      <h1>La biblioteca que <em>nadie probó</em></h1>
+    </div>
+    <div class="badge"><b>BiblioTech</b>pruebas unitarias<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <span class="num">01</span>
+      <h2>El problema</h2>
+      <div class="bubble say">BiblioTech abre en dos semanas y el sistema ya calcula multas, presta libros y da de alta usuarios… pero nadie ha escrito una sola prueba.</div>
+      <p>Un error en la regla de atraso puede cobrarle de más a un docente o dejar pasar una multa impaga. Sin pruebas, ese error se descubre cuando el usuario reclama.</p>
+      <div class="cap">Sistema real de biblioteca · entrega parcial 2.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">02</span>
+      <h2>El plan de ataque</h2>
+      <p>Antes de tocar código se listaron las reglas que no se pueden romper: la multa por día, el tope de $10.000, los dos días de gracia del docente y el rechazo de días negativos.</p>
+      <div class="code">$ python -m venv .venv
+$ pip install -r requirements-dev.txt
+<span class="dim"># pytest · flake8 · bandit · pip-audit</span></div>
+      <div class="cap">Cada regla del negocio se convierte en una prueba que la vigila.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">03</span>
+      <h2>La ejecución</h2>
+      <img class="shot" src="../evidencias/capturas/01-cuatro-puertas-recorte.png" alt="Consola con la suite de pruebas y las cuatro puertas en verde">
+      <div class="cap">Evidencia real: 30 pruebas en verde y las cuatro puertas de calidad sin hallazgos — flake8 0, bandit sin issues y pip-audit sin vulnerabilidades.</div>
+    </div>
+      <div class="panel wide">
+      <span class="num">04</span>
+      <h2>El error que apareció</h2>
+      <img class="shot" src="../evidencias/capturas/02-rojo-verde-recorte.png" alt="Consola mostrando dos pruebas fallando y luego volviendo a verde">
+      <p>Se cambió a propósito la regla de gracia de 2 a 3 días. <b>Dos pruebas lo detectaron al instante:</b> la multa calculada daba $1.000 donde correspondían $1.500.</p>
+      <div class="cap">Evidencia real: 30 passed → al cambiar la regla, 2 failed y 28 passed → restaurado el código, 30 passed.</div>
+    </div>
+</div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 01 · Página 1 de 2</span>
+  </div>
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 01 / 05 · El error y la corrección</div>
+      <h1>Lo que la prueba <em>frenó</em></h1>
+    </div>
+    <div class="badge"><b>BiblioTech</b>pruebas unitarias<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+
+
+    <div class="panel wide">
+      <span class="num">05</span>
+      <h2>La corrección</h2>
+      <div class="fix">
+        <div class="left">
+          <svg class="owl"><use href="#buho"/></svg>
+          <div class="bubble think">La prueba no se toca para que “pase”: se revierte el código. La regla de negocio estaba acordada con la jefatura.</div>
+          <div class="code"><span class="red">- DIAS_GRACIA_DOCENTE = 3</span>
+<span class="grn">+ DIAS_GRACIA_DOCENTE = 2</span></div>
+        </div>
+        <div class="ab">
+          <div class="box bad">
+            <div class="tag">Antes de corregir</div>
+            <div class="val">3 días de gracia</div>
+            <div class="sub">Multa de $1.000 donde correspondían $1.500 · 2 pruebas en rojo</div>
+          </div>
+          <div class="box good">
+            <div class="tag">Después de corregir</div>
+            <div class="val">2 días de gracia</div>
+            <div class="sub">La regla acordada se respeta · 30 pruebas en verde</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Corregir el código —nunca la prueba— es lo que hace confiable la suite.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">06</span>
+      <h2>El cierre</h2>
+      <div class="stats">
+        <div class="stat green"><b>30</b><span>pruebas en verde</span></div>
+        <div class="stat blue"><b>4</b><span>puertas de calidad</span></div>
+        <div class="stat"><b>0</b><span>hallazgos</span></div>
+        <div class="stat red"><b>2</b><span>fallos a tiempo</span></div>
+      </div>
+      <p>La suite cubre catálogo, préstamos, devoluciones, usuarios y multas. La próxima vez que alguien cambie una regla de negocio sin permiso, el pipeline lo frena antes de producción.</p>
+      <div class="cap">30 pruebas · 4 archivos de test · código en <b>01-evaluacion-2/evidencias/codigo</b>.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">07</span>
+      <h2>Lo que aprendí</h2>
+      <div class="stats">
+        <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#b02a2a">1.</span> Una prueba que se cambia para que pase no prueba nada.</b></div>
+        <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#d1521f">2.</span> Las reglas del negocio se escriben antes de programar.</b></div>
+        <div class="stat" style="text-align:left;padding:10px 12px"><b style="font-size:9.4pt;font-family:'Segoe UI',sans-serif;letter-spacing:0;line-height:1.35;color:#3a342c"><span style="color:#2e7d4f">3.</span> Las 4 puertas frenan el error antes de producción.</b></div>
+      </div>
+      <div class="cap">Aprendizajes del proceso de pruebas sobre BiblioTech.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 01 · Página 2 de 2</span>
+  </div>
+</div>
+
+</body>
+</html>
