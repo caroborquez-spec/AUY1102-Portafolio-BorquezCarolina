@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómic 04 — Métricas DORA</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { display: none; }
+  body { background: #f7f3ea; font-family: "Segoe UI", system-ui, sans-serif; color: #14120f; }
+
+  .page { width: 794px; height: 1123px; background: #f7f3ea; padding: 26px 28px 18px;
+          display: flex; flex-direction: column; gap: 11px; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+          border-bottom: 3px solid #14120f; padding-bottom: 9px; flex-shrink: 0; }
+  .kicker { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #d1521f; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 25pt; line-height: .96; letter-spacing: -.7px; margin-top: 5px; }
+  h1 em { font-style: italic; color: #2b4a7d; }
+  .badge { text-align: right; font-size: 6.6pt; line-height: 1.5; color: #5a5348; flex-shrink: 0; }
+  .badge b { display: block; font-size: 13pt; color: #14120f; letter-spacing: -.4px; font-family: Georgia, serif; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-content: start; }
+  .panel { border: 2.5px solid #14120f; background: #fffdf8; padding: 13px 14px 10px;
+           position: relative; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  .panel.wide { grid-column: 1 / -1; }
+  .num { position: absolute; top: -2.5px; left: -2.5px; background: #14120f; color: #f7f3ea;
+         font-size: 6.4pt; font-weight: 700; padding: 3px 7px; letter-spacing: .12em; }
+  .panel h2 { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; margin-top: 8px; letter-spacing: -.2px; }
+  .panel p { font-size: 9.2pt; line-height: 1.5; color: #3a342c; }
+  .bubble { position: relative; background: #fff; border: 2px solid #14120f; border-radius: 12px;
+            padding: 9px 11px; font-size: 9.2pt; line-height: 1.48; }
+  .bubble::after { content: ""; position: absolute; bottom: -7px; left: 15px; width: 9px; height: 9px;
+                   background: inherit; border-right: 2px solid #14120f; border-bottom: 2px solid #14120f;
+                   transform: rotate(45deg); }
+  .bubble.say { background: #fff6d9; }
+  .bubble.think { background: #eaf2fb; }
+  .bubble.think::after { background: #eaf2fb; }
+  .cap { font-size: 7.2pt; line-height: 1.4; color: #5a5348; border-top: 1px dashed #c2b9a8;
+         padding-top: 6px; margin-top: auto; font-style: italic; }
+  .shot { width: 100%; border: 2px solid #14120f; display: block; }
+  .shot.web { max-height: 222px; object-fit: cover; object-position: top left; }
+  .shot.chico { max-height: 158px; object-fit: cover; object-position: top left; }
+  .code { font-family: Consolas, monospace; font-size: 7.6pt; background: #14120f; color: #e6e0d2;
+          padding: 8px 10px; line-height: 1.6; }
+  .code .red { color: #ff8f7a; } .code .grn { color: #8fe0a8; } .code .dim { color: #8d8579; }
+  .stats { display: flex; gap: 9px; }
+  .stat { flex: 1; border: 2px solid #14120f; text-align: center; padding: 8px 4px; background: #fff; }
+  .stat b { display: block; font-size: 20pt; line-height: 1; letter-spacing: -1px; font-family: Georgia, serif; }
+  .stat span { font-size: 6.2pt; letter-spacing: .06em; text-transform: uppercase; color: #5a5348; }
+  .green b { color: #2e7d4f; } .red b { color: #b02a2a; } .blue b { color: #2b4a7d; }
+
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .box { border: 2px solid #14120f; padding: 9px 10px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+  .box .tag { font-size: 6.2pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .box.bad { border-color: #b02a2a; background: #fdf1ef; } .box.bad .tag { color: #b02a2a; }
+  .box.good { border-color: #2e7d4f; background: #eef8f1; } .box.good .tag { color: #2e7d4f; }
+  .box .val { font-family: Georgia, serif; font-size: 13pt; line-height: 1.1; }
+  .box .sub { font-size: 7.2pt; color: #5a5348; line-height: 1.4; }
+
+  table.m { width: 100%; border-collapse: collapse; font-size: 7.8pt; }
+  table.m th { background: #14120f; color: #f7f3ea; text-align: left; padding: 4px 6px; font-weight: 600;
+               font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; }
+  table.m td { border-bottom: 1px solid #d8cfbd; padding: 3.4px 6px; color: #3a342c; }
+  table.m tr.main td { background: #eef8f1; font-weight: 700; color: #14120f; }
+  table.m td.n { font-family: Consolas, monospace; font-size: 7.4pt; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #14120f;
+          padding-top: 7px; font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase;
+          color: #5a5348; flex-shrink: 0; }
+  .foot b { color: #14120f; }
+</style>
+</head>
+<body>
+
+<!-- ================= PÁGINA 1 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 04 / 05 · Ciclo de vida del software</div>
+      <h1>Medir para <em>saber</em></h1>
+    </div>
+    <div class="badge"><b>Métricas DORA</b>desempeño de entrega<br>AUY1102 · 2026</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <span class="num">01</span>
+      <h2>El problema</h2>
+      <div class="bubble say">El pipeline corre solo, pero nadie sabe si entrega <b>bien</b>. "Funcionó" no es una métrica: es una sensación.</div>
+      <p>Sin números no hay forma de comparar dos semanas, ni de saber si la mejora que hicimos sirvió. Y lo que no se mide, no se puede defender frente al jefe, al cliente ni al profe.</p>
+      <div class="cap">Repositorio del portafolio · workflow "Puertas de calidad".</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">02</span>
+      <h2>Las cuatro métricas</h2>
+      <div class="ab">
+        <div class="box"><div class="tag">Frecuencia</div><div class="val">2/día</div><div class="sub">publicaciones ÷ días de la ventana</div></div>
+        <div class="box"><div class="tag">Lead time</div><div class="val">0,45 min</div><div class="sub">commit → publicación</div></div>
+        <div class="box"><div class="tag">Tasa de falla</div><div class="val">0 %</div><div class="sub">entregas con incidente</div></div>
+        <div class="box"><div class="tag">Recuperación</div><div class="val">1,95 min</div><div class="sub">rojo #2 → verde #3</div></div>
+      </div>
+      <div class="cap">DORA: cuatro números que describen la entrega, no el esfuerzo.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">03</span>
+      <h2>¿De dónde salen los datos?</h2>
+      <img class="shot web" src="../evidencias/capturas/runs-historial.png" alt="Historial de ejecuciones del workflow en GitHub Actions">
+      <div class="cap">Evidencia real: 6 ejecuciones del 3 de diciembre de 2026 (5 en verde, 1 en rojo). Cada hora de commit y de publicación se sacó de la API de GitHub y quedó en <b>evidencias/registros/despliegues.csv</b>.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">04</span>
+      <h2>Las dos publicaciones efectivas</h2>
+      <img class="shot web" src="../evidencias/capturas/run-verde-main.png" alt="Ejecución exitosa del workflow sobre la rama main">
+      <div class="cap">Evidencia real: run #5 sobre <b>main</b> (commit 09f9467) — 26 s desde el commit hasta la publicación; el run #6 (601dcdd) tardó 28 s. Promedio <b>27 s</b>.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 04 · Página 1 de 2</span>
+  </div>
+</div>
+
+<!-- ================= PÁGINA 2 ================= -->
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="kicker">Práctica 04 / 05 · Los cálculos y el nivel</div>
+      <h1>Los números <em>no mienten</em></h1>
+    </div>
+    <div class="badge"><b>Ventana UTC</b>2026-12-03 00:00Z<br>a 2026-12-04 00:00Z</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel wide">
+      <span class="num">05</span>
+      <h2>Los seis tiempos del día</h2>
+      <table class="m">
+        <tr><th>Run</th><th>Commit</th><th>Commit (UTC)</th><th>Publicación (UTC)</th><th>Lead time</th><th>Rama</th><th>Estado</th></tr>
+        <tr><td>1</td><td class="n">da89de1</td><td class="n">22:27:24</td><td class="n">22:28:29</td><td>1,08 min</td><td>practica-03</td><td>verde</td></tr>
+        <tr><td>2</td><td class="n">e641ce2</td><td class="n">22:29:54</td><td class="n">22:30:22</td><td>0,47 min</td><td>practica-03</td><td><b style="color:#b02a2a">rojo</b></td></tr>
+        <tr><td>3</td><td class="n">19fddb4</td><td class="n">22:31:40</td><td class="n">22:32:19</td><td>0,65 min</td><td>practica-03</td><td>verde</td></tr>
+        <tr><td>4</td><td class="n">acb6411</td><td class="n">22:35:19</td><td class="n">22:36:00</td><td>0,68 min</td><td>practica-03</td><td>verde</td></tr>
+        <tr class="main"><td>5</td><td class="n">09f9467</td><td class="n">22:35:26</td><td class="n">22:35:52</td><td>0,43 min</td><td>main</td><td>verde</td></tr>
+        <tr class="main"><td>6</td><td class="n">601dcdd</td><td class="n">22:35:39</td><td class="n">22:36:07</td><td>0,47 min</td><td>main</td><td>verde</td></tr>
+      </table>
+      <div class="cap">Las filas verdes en negrita son las dos publicaciones sobre <b>main</b>: son las que cuentan para frecuencia y lead time.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">06</span>
+      <h2>El error real</h2>
+      <img class="shot chico" src="../evidencias/capturas/run-rojo.png" alt="Ejecución del workflow en rojo por la puerta de estilo">
+      <p>El run <b>#2</b> falló a propósito (<code>E501 line too long</code>) y el <b>#3</b> volvió a verde al corregir el código.</p>
+      <div class="cap">Recuperación: 22:32:19 − 22:30:22 = <b>117 s</b>.</div>
+    </div>
+
+    <div class="panel">
+      <span class="num">07</span>
+      <h2>El nivel alcanzado</h2>
+      <div class="stats" style="flex-direction:column;gap:6px">
+        <div class="box good"><div class="tag">Lead time</div><div class="val">Élite</div><div class="sub">27 s, muy por debajo de 1 hora</div></div>
+        <div class="box good"><div class="tag">Recuperación</div><div class="val">Élite</div><div class="sub">117 s hasta el run corregido</div></div>
+        <div class="box bad"><div class="tag">Frecuencia</div><div class="val">Baja</div><div class="sub">2 publicaciones en 15 minutos del mismo día</div></div>
+      </div>
+      <div class="cap">Con dos entregas se describe una muestra, no se clasifica al equipo.</div>
+    </div>
+
+    <div class="panel wide">
+      <span class="num">08</span>
+      <h2>El cierre: la acción concreta</h2>
+      <div class="stats">
+        <div class="stat green"><b>27 s</b><span>lead time promedio</span></div>
+        <div class="stat red"><b>117 s</b><span>recuperación real</span></div>
+        <div class="stat blue"><b>1/6</b><span>ejecuciones fallidas</span></div>
+        <div class="stat"><b>2</b><span>publicaciones medidas</span></div>
+      </div>
+      <p>La métrica más débil es la <b>frecuencia</b>: dos publicaciones amontonadas. La acción es publicar una release por cada práctica fusionada y volver a medir la ventana de 30 días — el efecto se comprueba repitiendo esta misma tabla, no opinando.</p>
+      <div class="cap">Datos crudos y cálculos en <b>04-metricas-dora/evidencias/registros/</b>.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>Carolina Bórquez</b> · AUY1102 Ciclo de Vida del Software</span>
+    <span>Práctica 04 · Página 2 de 2</span>
+  </div>
+</div>
+
+</body>
+</html>

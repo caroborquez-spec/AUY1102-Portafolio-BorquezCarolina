@@ -1,0 +1,7 @@
+run,sha,branch,conclusion,commit_at,deployed_at,lead_time_min,run_url
+1,da89de1,practica-03-pipeline-actions,success,2026-12-03T22:27:24Z,2026-12-03T22:28:29Z,1.08,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47217631833
+2,e641ce2,practica-03-pipeline-actions,failure,2026-12-03T22:29:54Z,2026-12-03T22:30:22Z,0.47,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47217994061
+3,19fddb4,practica-03-pipeline-actions,success,2026-12-03T22:31:40Z,2026-12-03T22:32:19Z,0.65,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47218312377
+4,acb6411,practica-03-pipeline-actions,success,2026-12-03T22:35:19Z,2026-12-03T22:36:00Z,0.68,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47218955192
+5,09f9467,main,success,2026-12-03T22:35:26Z,2026-12-03T22:35:52Z,0.43,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47218959385
+6,601dcdd,main,success,2026-12-03T22:35:39Z,2026-12-03T22:36:07Z,0.47,https://github.com/caroborquez-spec/AUY1102-Portafolio-BorquezCarolina/actions/runs/47219001466
